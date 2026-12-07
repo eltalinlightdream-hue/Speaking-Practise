@@ -354,7 +354,12 @@
         "noTelegram": "Your account has no Telegram linked, so a test cannot be sent to you.",
         "notConfigured": "The Telegram bot is not set up on the server (TELEGRAM_BOT_TOKEN).",
         "failed": "Something went wrong. Try again."
-      }
+      },
+      "oneStudent": "One student",
+      "toStudent": "Only this student: {name}",
+      "chooseGroupsInstead": "Choose groups instead",
+      "studentNoTelegram": "This student did not sign in with Telegram, so the bot cannot write to them.",
+      "sendToStudent": "Send a Telegram message"
     }
   },
   "owner": {
@@ -720,6 +725,7 @@
     "noName": "Student",
     "minutes": "{minutes} min",
     "empty": "Nobody has practised yet. Be the first!",
-    "notRanked": "Only students are ranked. Your own practice is not shown here."
+    "notRanked": "Only students are ranked. Your own practice is not shown here.",
+    "teacher": "Teacher: {name}"
   }
 }

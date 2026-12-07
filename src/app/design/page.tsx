@@ -193,12 +193,12 @@ export default function DesignPage() {
         <h2 className="text-xl">Leaderboard</h2>
         <LeaderboardList
           rows={[
-            { place: 1, display_name: "Aziza K.", seconds: 3720, is_me: false },
-            { place: 2, display_name: "Jasur T.", seconds: 2940, is_me: false },
+            { place: 1, display_name: "Aziza K.", seconds: 3720, is_me: false, teacher: "Odilov Hojiakbar" },
+            { place: 2, display_name: "Jasur T.", seconds: 2940, is_me: false, teacher: "Abduraimov Erkinjon" },
             { place: 2, display_name: "Madina R.", seconds: 2940, is_me: false },
             { place: 4, display_name: "Bobur", seconds: 1500, is_me: false },
             { place: 5, display_name: null, seconds: 960, is_me: false },
-            { place: 12, display_name: "Dilnoza Abdullayeva-Karimova S.", seconds: 300, is_me: true },
+            { place: 12, display_name: "Dilnoza Abdullayeva-Karimova S.", seconds: 300, is_me: true, teacher: "Maʼmurjonov Murodjon" },
           ]}
         />
       </section>

@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export type LeaderboardRow = { place: number; display_name: string | null; seconds: number; is_me: boolean };
+export type LeaderboardRow = { place: number; display_name: string | null; seconds: number; is_me: boolean; teacher?: string | null };
 
 /** Ranked list of students with their practice minutes. Your own row is highlighted and labelled "You". */
 export function LeaderboardList({ rows }: { rows: LeaderboardRow[] }) {
@@ -32,9 +32,12 @@ export function LeaderboardList({ rows }: { rows: LeaderboardRow[] }) {
                     <span className="sr-only">{t("place")} </span>
                     {row.place}
                   </span>
-                  <span className="flex min-w-0 flex-1 items-baseline gap-2">
-                    <span className="truncate font-semibold">{row.display_name ?? t("noName")}</span>
-                    {row.is_me && <span className="shrink-0 text-sm text-primary">({t("you")})</span>}
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="flex min-w-0 items-baseline gap-2">
+                      <span className="truncate font-semibold">{row.display_name ?? t("noName")}</span>
+                      {row.is_me && <span className="shrink-0 text-sm text-primary">({t("you")})</span>}
+                    </span>
+                    {row.teacher && <span className="truncate text-sm text-muted-foreground">{t("teacher", { name: row.teacher })}</span>}
                   </span>
                   <span className="shrink-0 tabular-nums text-primary">{t("minutes", { minutes })}</span>
                 </li>
