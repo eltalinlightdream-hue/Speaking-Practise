@@ -9,6 +9,8 @@ import { groupIdsFor, readGroupFilter, selectedTeacher } from "@/lib/groups";
 import { sendToChats } from "@/lib/telegram-send";
 import { MAX_LENGTH } from "./limits";
 
+const UUID = /^[0-9a-f-]{36}$/i;
+
 export type SendState = {
   done?: { test: boolean; delivered: number; failed: number };
   error?: "empty" | "long" | "noRecipients" | "noTelegram" | "notConfigured" | "failed";
@@ -43,18 +45,27 @@ export async function sendMessage(_prev: SendState, formData: FormData): Promise
     return { done: { test: true, ...result } };
   }
 
-  const groups = await loadGroups();
-  const filter = readGroupFilter({
-    group: String(formData.get("group") ?? "") || undefined,
-    teacher: String(formData.get("teacher") ?? "") || undefined,
-  });
-  const ids = groupIdsFor(groups, filter);
-  const teacher = selectedTeacher(groups, filter);
-  const audience = filter.group
-    ? (groups.find((g) => g.id === filter.group)?.name ?? t("allStudents"))
-    : (teacher ?? t("allStudents"));
+  // One student (?student=<id>), or all / a teacher's groups / one group.
+  const studentId = String(formData.get("student") ?? "");
+  let ids: string[] | null = null;
+  let userId: string | null = null;
+  let audience: string;
+  if (UUID.test(studentId)) {
+    userId = studentId;
+    const { data: student } = await supabase.from("profiles").select("full_name").eq("id", studentId).maybeSingle();
+    audience = student?.full_name ?? t("oneStudent");
+  } else {
+    const groups = await loadGroups();
+    const filter = readGroupFilter({
+      group: String(formData.get("group") ?? "") || undefined,
+      teacher: String(formData.get("teacher") ?? "") || undefined,
+    });
+    ids = groupIdsFor(groups, filter);
+    const teacher = selectedTeacher(groups, filter);
+    audience = filter.group ? (groups.find((g) => g.id === filter.group)?.name ?? t("allStudents")) : (teacher ?? t("allStudents"));
+  }
 
-  const { data, error } = await supabase.rpc("admin_message_recipients", { p_group_ids: ids });
+  const { data, error } = await supabase.rpc("admin_message_recipients", { p_group_ids: ids, p_user: userId });
   if (error) return { error: "failed", message: error.message };
   const rows = (data ?? []) as { telegram_id: number | string }[];
   const chatIds = [...new Set(rows.map((r) => Number(r.telegram_id)))];

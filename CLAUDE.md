@@ -266,16 +266,18 @@ by colour alone. Light mode only in v1. The hidden `/design` page shows every co
 
 - `/progress/leaderboard` (linked from `/progress`): Today / This week (Mon–Sun, Tashkent). Data comes only from
   `public.leaderboard(period, limit)` (security definer): short names ("Aziza K."), minutes and place.
-  Only `student` role, at least 1 minute. Top 20 plus the viewer's own row.
+  Only `student` role, at least 1 minute. Top 20 plus the viewer's own row. Each row shows the teacher
+  (`teacher` column = `lesson_groups.teacher` of the student's group; hidden when there is none).
   List component: `src/components/leaderboard-list.tsx` (also on `/design`).
 
 ## Telegram messages to students
 
 - `/admin/messages` (owner + admins/teachers): choose All / a teacher's groups / one group (same `GroupFilter`),
+  or ONE student: `?student=<id>` ("Send a Telegram message" button on `/admin/students/[id]`);
   write, "Send a test to me", then "Send to N students" (second tap to confirm). Sender's name is added at the end.
 - Only students who signed in with Telegram get it (they already pressed Start in the bot). Telegram id comes from
   `auth.users.raw_user_meta_data.telegram_id` / the `telegram-<id>@users.invalid` email; owner: `owner_telegram_id`.
-- Database: `admin_message_recipients(group_ids)`, `admin_my_telegram_id()`, `admin_log_message(...)` (admins only),
+- Database: `admin_message_recipients(group_ids, user)`, `admin_my_telegram_id()`, `admin_log_message(...)` (admins only),
   history in `telegram_messages` (admins read). Sending: `src/lib/telegram-send.ts` (plain text, ~20/s, retries on 429).
 
 ## Practice reminders (Telegram, like Duolingo; added 2026-11-26)

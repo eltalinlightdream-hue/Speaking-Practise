@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Send } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressView } from "@/components/progress/progress-view";
@@ -32,6 +32,7 @@ export default async function StudentPage({ params, searchParams }: PageProps<"/
   const tr = await getTranslations("admin.reports");
   const tRoles = await getTranslations("roles");
   const ts = await getTranslations("settings");
+  const tm = await getTranslations("admin.messages");
   const locale = await getLocale();
 
   const supabase = await createClient();
@@ -67,6 +68,16 @@ export default async function StudentPage({ params, searchParams }: PageProps<"/
         <h1 className="min-w-0 break-words text-2xl">{name}</h1>
         <Badge>{tRoles(target.role)}</Badge>
       </div>
+
+      {target.role === "student" && (
+        <Link
+          href={`/admin/messages?student=${target.id}`}
+          className="inline-flex min-h-11 items-center gap-2 self-start rounded-button border border-input bg-card px-4 font-semibold text-primary transition-colors hover:bg-muted"
+        >
+          <Send className="size-5" aria-hidden />
+          {tm("sendToStudent")}
+        </Link>
+      )}
 
       <Card>
         <CardContent>

@@ -354,7 +354,12 @@
         "noTelegram": "Hisobingizga Telegram ulanmagan, shuning uchun sinov yuborib boʻlmaydi.",
         "notConfigured": "Serverda Telegram boti sozlanmagan (TELEGRAM_BOT_TOKEN).",
         "failed": "Xatolik yuz berdi. Qayta urinib koʻring."
-      }
+      },
+      "oneStudent": "Bitta oʻquvchi",
+      "toStudent": "Faqat shu oʻquvchiga: {name}",
+      "chooseGroupsInstead": "Guruhlarni tanlash",
+      "studentNoTelegram": "Bu oʻquvchi Telegram orqali kirmagan, shuning uchun bot unga yoza olmaydi.",
+      "sendToStudent": "Telegram xabar yuborish"
     }
   },
   "owner": {
@@ -720,6 +725,7 @@
     "noName": "Oʻquvchi",
     "minutes": "{minutes} daq",
     "empty": "Hali hech kim mashq qilmadi. Birinchi boʻling!",
-    "notRanked": "Faqat oʻquvchilar reytingda. Sizning mashqingiz bu yerda koʻrsatilmaydi."
+    "notRanked": "Faqat oʻquvchilar reytingda. Sizning mashqingiz bu yerda koʻrsatilmaydi.",
+    "teacher": "Ustoz: {name}"
   }
 }
